@@ -16,6 +16,23 @@ Projeto em Power BI para analisar o desempenho dos clubes, o comportamento das p
 | A fase do time está associada ao público que ele leva como mandante? | full, boletins |
 | Quais clubes mais têm prejuízo como mandantes, e que despesas pesam nisso? | boletins |
 
+## Fase 2: ETL no Power Query
+
+Limpeza dos cinco arquivos usados no projeto.
+
+| Arquivo | Uma linha por | Tratamentos |
+|---|---|---|
+| full | partida | Remoção de duplicatas e de colunas sem uso; substituição de `-` por `Empate` em `vencedor`; criação da coluna de temporada; padronização dos nomes |
+| gols | gol | Tradução e preenchimento do tipo de gol; separação de minuto e acréscimo; criação de faixas de minutos |
+| cartoes | cartão | Separação de minuto e acréscimo; criação de faixas de minutos, com categoria própria para cartões sem minuto |
+| estatisticas-full | clube em cada partida | Conversão da posse de bola para porcentagem, mantendo vazios como nulos |
+| boletins | partida | Conversão dos valores monetários com a localidade correta (ponto como separador decimal) |
+
+Decisões principais:
+
+- Os jogos de janeiro e fevereiro de 2021 pertencem à temporada 2020.
+- Valores ausentes de acréscimo e de posse de bola permanecem nulos, para não distorcer médias.
+
 ## Dados
 
 [Dataset do Campeonato Brasileiro de Futebol](https://github.com/adaoduque/Brasileirao_Dataset), de Adão Duque, sob licença CC BY 4.0.
