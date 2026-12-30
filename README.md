@@ -33,6 +33,25 @@ Decisões principais:
 - Os jogos de janeiro e fevereiro de 2021 pertencem à temporada 2020.
 - Valores ausentes de acréscimo e de posse de bola permanecem nulos, para não distorcer médias.
 
+## Fase 3: Modelagem (em andamento)
+
+| Tabela | Papel | Uma linha por |
+|---|---|---|
+| fClubePartida | fato | clube em cada partida |
+| gols | fato | gol |
+| cartoes | fato | cartão |
+| estatisticas-full | fato | clube em cada partida |
+| boletins | fato | partida |
+| full | dimensão de partidas | partida |
+| dClube | dimensão | clube |
+| dCalendario | dimensão | data |
+
+- `fClubePartida` foi criada a partir de `full`, empilhando a visão do mandante e a do visitante, com pontos, gols marcados, gols sofridos e indicador de mando.
+- `dClube` reúne os 47 clubes sem repetição.
+- `dCalendario` foi criada em DAX, com ano, mês, nome do mês e ano-mês ordenável.
+
+Próximo passo: criar os relacionamentos entre as tabelas.
+
 ## Dados
 
 [Dataset do Campeonato Brasileiro de Futebol](https://github.com/adaoduque/Brasileirao_Dataset), de Adão Duque, sob licença CC BY 4.0.
