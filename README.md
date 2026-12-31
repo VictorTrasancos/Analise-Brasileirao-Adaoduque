@@ -33,7 +33,7 @@ Decisões principais:
 - Os jogos de janeiro e fevereiro de 2021 pertencem à temporada 2020.
 - Valores ausentes de acréscimo e de posse de bola permanecem nulos, para não distorcer médias.
 
-## Fase 3: Modelagem (em andamento)
+## Fase 3: Modelagem
 
 | Tabela | Papel | Uma linha por |
 |---|---|---|
@@ -50,7 +50,15 @@ Decisões principais:
 - `dClube` reúne os 47 clubes sem repetição.
 - `dCalendario` foi criada em DAX, com ano, mês, nome do mês e ano-mês ordenável.
 
-Próximo passo: criar os relacionamentos entre as tabelas.
+### Relacionamentos
+
+Todos com filtro em direção única.
+
+- `dCalendario[Date]` para `full[data]`
+- `dClube[clube]` para `fClubePartida`, `gols`, `cartoes`, `estatisticas-full` e `boletins[mandante]`
+- `full[id]` para `fClubePartida`, `gols`, `cartoes`, `estatisticas-full` e `boletins`
+
+Os filtros foram testados comparando gols por temporada e pontos dos campeões com os valores calculados a partir da base.
 
 ## Dados
 
