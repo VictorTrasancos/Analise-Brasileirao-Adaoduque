@@ -60,6 +60,24 @@ Todos com filtro em direção única.
 
 Os filtros foram testados comparando gols por temporada e pontos dos campeões com os valores calculados a partir da base.
 
+## Fase 4: DAX essencial
+
+Medidas reunidas na tabela `_Medidas`.
+
+```dax
+Jogos = COUNTROWS(fClubePartida)
+Pontos = SUM(fClubePartida[pontos])
+Vitórias = CALCULATE([Jogos], fClubePartida[pontos] = 3)
+Empates = CALCULATE([Jogos], fClubePartida[pontos] = 1)
+Derrotas = CALCULATE([Jogos], fClubePartida[pontos] = 0)
+Gols Pró = SUM(fClubePartida[gols_marcados])
+Gols Sofridos = SUM(fClubePartida[gols_sofridos])
+Saldo de Gols = [Gols Pró] - [Gols Sofridos]
+Aproveitamento = DIVIDE([Pontos], [Jogos] * 3)
+```
+
+Sem filtro de temporada, o aproveitamento é o acumulado desde 2003, considerando apenas os jogos da Série A.
+
 ## Dados
 
 [Dataset do Campeonato Brasileiro de Futebol](https://github.com/adaoduque/Brasileirao_Dataset), de Adão Duque, sob licença CC BY 4.0.
