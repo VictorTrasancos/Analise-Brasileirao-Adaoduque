@@ -76,7 +76,7 @@ Saldo de Gols = [Gols Pró] - [Gols Sofridos]
 Aproveitamento = DIVIDE([Pontos], [Jogos] * 3)
 ```
 
-Sem filtro de temporada, o aproveitamento é o acumulado desde 2003, considerando apenas os jogos da Série A.
+Sem filtro de temporada, o aproveitamento é o acumulado desde 2003, considerando apenas os jogos da Série A, desconsiderando possíveis períodos que algum clube jogou a Série B. Dessa forma, alguns clubes podem ter rendimento superior ou igual a outros que jogaram mais temporadas na Série A.
 
 ## Dados
 
