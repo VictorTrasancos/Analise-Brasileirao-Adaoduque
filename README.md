@@ -76,7 +76,87 @@ Saldo de Gols = [Gols Pró] - [Gols Sofridos]
 Aproveitamento = DIVIDE([Pontos], [Jogos] * 3)
 ```
 
-Sem filtro de temporada, o aproveitamento é o acumulado desde 2003, considerando apenas os jogos da Série A, desconsiderando possíveis períodos que algum clube jogou a Série B. Dessa forma, alguns clubes podem ter rendimento superior ou igual a outros que jogaram mais temporadas na Série A.
+Sem filtro de temporada, o aproveitamento é o acumulado desde 2003, considerando apenas os jogos da Série A.
+
+## Fase 5: DAX intermediário
+
+### Comparação com a temporada anterior
+
+```dax
+Temporada Selecionada = SELECTEDVALUE(full[temporada])
+
+Pontos Temporada Anterior =
+VAR anterior = [Temporada Selecionada] - 1
+RETURN
+    CALCULATE([Pontos], full[temporada] = anterior)
+
+Variacao de Pontos =
+IF(
+    ISBLANK([Pontos Temporada Anterior]) || ISBLANK([Pontos]),
+    BLANK(),
+    [Pontos] - [Pontos Temporada Anterior]
+)
+```
+
+A variação fica em branco quando o clube não disputou a Série A em uma das duas temporadas. Sem esse tratamento, o vazio seria contado como zero, e um clube ausente apareceria com uma queda de pontos que não aconteceu.
+
+### Participação no total de gols
+
+```dax
+Gols do Campeonato = CALCULATE([Gols Pró], REMOVEFILTERS(dClube[clube]))
+% dos Gols = DIVIDE([Gols Pró], [Gols do Campeonato])
+```
+
+### Classificação
+
+```dax
+Pontuacao Ranking =
+[Pontos] * 1000000000 + [Vitórias] * 1000000 + [Saldo de Gols] * 1000 + [Gols Pró]
+
+Posicao =
+IF(
+    ISBLANK([Pontos]),
+    BLANK(),
+    RANKX(ALL(dClube[clube]), [Pontuacao Ranking])
+)
+```
+
+O desempate segue a ordem: pontos, vitórias, saldo de gols e gols marcados.
+
+### Pontos acumulados por rodada
+
+```dax
+Pontos Acumulados =
+CALCULATE(
+    [Pontos],
+    FILTER(ALL(full[rodada]), full[rodada] <= MAX(full[rodada]))
+)
+```
+
+### Faixas e título dinâmico
+
+```dax
+Faixa =
+SWITCH(
+    TRUE(),
+    ISBLANK([Posicao]), BLANK(),
+    [Posicao] = 1, "Campeão",
+    [Posicao] <= 4, "G4",
+    [Posicao] >= 17, "Z4",
+    "Meio de tabela"
+)
+
+Titulo Classificacao =
+IF(
+    ISBLANK([Temporada Selecionada]),
+    "Classificação (selecione uma temporada)",
+    "Classificação de " & [Temporada Selecionada]
+)
+```
+
+### Limitação das faixas de classificação
+
+A medida `Faixa` classifica o campeão, o G4 (2º ao 4º) e o Z4 (17º em diante) pressupondo 20 clubes, formato presente na base a partir de 2006. Em 2003 e 2004 havia 24 clubes e em 2005 havia 22, de modo que a regra marcaria clubes demais como Z4. Essas três temporadas não devem ser interpretadas pelas faixas.
 
 ## Dados
 
